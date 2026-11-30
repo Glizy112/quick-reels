@@ -6,6 +6,7 @@ import { redirect } from 'next/navigation'
 import { logout } from '../app/auth/actions'
 import SubmitBtn from '@/components/SubmitBtn'
 import DashboardShell from '@/components/DashboardShell'
+import { Suspense } from "react";
 
 export default async function Home() {
 
@@ -29,7 +30,9 @@ export default async function Home() {
     .order('created_at', { ascending: false })
 
   return (
-    <DashboardShell userEmail={user.email} projects={projects || []}/>
+    <Suspense fallback={<p>Loading...</p>}>
+      <DashboardShell userEmail={user.email} projects={projects || []}/>
+    </Suspense>
     // <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
     //   <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
     //     <div className="w-full flex justify-between items-center">
