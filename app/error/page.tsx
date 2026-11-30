@@ -1,3 +1,5 @@
+import { Suspense } from "react";
+
 export default async function ErrorPage({
   searchParams,
 }: {
@@ -6,8 +8,10 @@ export default async function ErrorPage({
   const { message } = await searchParams;
   return (
     <div>
-      <h1>Authentication Error</h1>
-      <p>{message || 'Something went wrong.'}</p>
+      <Suspense fallback={<p>Loading...</p>}>
+        <h1>Authentication Error</h1>
+        <p>{message || 'Something went wrong.'}</p>
+      </Suspense>
     </div>
   );
 }

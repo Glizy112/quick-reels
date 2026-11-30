@@ -3,6 +3,7 @@ import CreateProjectForm from '@/components/CreateProjectForm'
 import { createClient } from '@/lib/supabase/server'
 import { cookies } from 'next/headers'
 import ProjectPipelineBadge from "@/components/ProjectPipelineBadge";
+import { Suspense } from "react";
 
 async function Projects() {
   const cookieStore = await cookies();
@@ -20,6 +21,7 @@ async function Projects() {
 
   return (
     <div className="container mx-auto py-8 px-4">
+      <Suspense fallback={<p>Loading...</p>}>
       <div className="flex justify-between items-center mb-6">
         <h1 className="text-2xl font-semibold">Projects</h1>
         <CreateProjectForm />
@@ -50,6 +52,7 @@ async function Projects() {
           ))}
         </div>
       )}
+      </Suspense>
     </div>
   )
 }

@@ -6,6 +6,7 @@ import AssetUploader from '@/components/AssetUploader'
 import ScreenRecorder from '@/components/ScreenRecorder'
 import AssetBoard from '@/components/AssetBoard'
 import ProjectPipelineBar from '@/components/ProjectPipelineBar'
+import { Suspense } from 'react'
 
 interface ProjectPageProps {
   params: Promise<{ id: string }>
@@ -101,6 +102,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
   return (
     <div className="min-h-screen bg-gray-50">
+      <Suspense fallback={<p>Loading...</p>}>
       <div className="max-w-6xl mx-auto px-6 py-8">
         {/* Header */}
         <div className="mb-8">
@@ -177,6 +179,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           )}
         </div> */}
       </div>
+      </Suspense>
     </div>
   )
 }
