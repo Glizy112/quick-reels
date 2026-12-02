@@ -1,3 +1,5 @@
+export const instant = false;
+
 import { createClient } from '@/lib/supabase/server' // adjust path if needed
 import { notFound, redirect } from 'next/navigation'
 import { revalidatePath } from 'next/cache'

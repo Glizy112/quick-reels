@@ -1,3 +1,5 @@
+export const instant = false;
+
 import Link from "next/link";
 import CreateProjectForm from '@/components/CreateProjectForm'
 import { createClient } from '@/lib/supabase/server'

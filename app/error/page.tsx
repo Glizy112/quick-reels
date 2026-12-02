@@ -1,3 +1,5 @@
+export const instant = false;
+
 import { Suspense } from "react";
 
 export default async function ErrorPage({
